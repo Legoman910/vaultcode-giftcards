@@ -231,9 +231,6 @@
               <label for="tx">Transaction hash (TX)</label>
               <input id="tx" type="text" required placeholder="Paste your transaction hash" />
 
-              <label for="sender">Your sending wallet address (optional)</label>
-              <input id="sender" type="text" placeholder="Wallet address you sent from" />
-
               <label for="notes">Notes (optional)</label>
               <textarea id="notes" placeholder="Anything we should know"></textarea>
 
@@ -279,7 +276,7 @@
           <div class="step">
             <div class="n">Privacy</div>
             <h3>Privacy</h3>
-            <p>We collect only what's needed to handle your order: your email, order details, transaction hash, and any wallet address/notes you provide. We use it to process your order and support. We don't sell your info.</p>
+            <p>We collect only what's needed to handle your order: your email, order details, transaction hash, and any notes you provide. We use it to process your order and support. We don't sell your info.</p>
           </div>
         </div>
       </section>
@@ -374,7 +371,6 @@
       const payAmount = (amount / 2).toFixed(2);
       const payMethod = document.getElementById('payMethod').value;
       const tx = document.getElementById('tx').value.trim();
-      const sender = document.getElementById('sender').value.trim();
       const notes = document.getElementById('notes').value.trim();
       const subject = encodeURIComponent('Pre-Order: ' + product + ' $' + amount + ' (' + payMethod + ')');
       const body = encodeURIComponent(
@@ -385,7 +381,6 @@
         'Pre-order price to pay: $' + payAmount + ' USD (half of card value)\n' +
         'Payment method: ' + payMethod + '\n' +
         'Transaction hash: ' + tx + '\n' +
-        'Sender wallet address: ' + (sender || '(not provided)') + '\n' +
         'Payment address shown: ' + wallet.textContent + '\n' +
         'Notes: ' + (notes || '(none)') + '\n' +
         'Status: Pre-order (not in stock yet, deliver when ready)\n'
