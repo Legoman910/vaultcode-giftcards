@@ -360,7 +360,11 @@
 
     amountSelect.addEventListener('change', updatePrice);
     productSelect.addEventListener('change', updatePrice);
-    payMethodSelect.addEventListener('change', updatePrice);
+    payMethodSelect.addEventListener('change', () => {
+      const val = payMethodSelect.value;
+      const btn = [...document.querySelectorAll('.pay')].find(b => b.dataset.asset === val);
+      if (btn) { setPaymentButtonState(btn); } else { updatePrice(); }
+    });
     updatePrice();
 
     document.getElementById('orderForm').addEventListener('submit', function (e) {
