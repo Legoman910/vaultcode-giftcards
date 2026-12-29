@@ -182,7 +182,7 @@
               <button class="copy" id="copy" type="button">Copy</button>
             </div>
             <div class="warning" id="network-warning">Network: Solana (SOL only). Double-check the address and network before sending. Crypto payments are hard to reverse. Manual verification and manual delivery.</div>
-            <p style="margin-top:16px;color:var(--muted);font-size:14px;">Pre-order price is half of the card value (example: $20 card = $10 to pay). If you need help confirming the exact crypto amount, email before sending: <a href="mailto:legoman910@protonmail.com" style="text-decoration:underline;">legoman910@protonmail.com</a></p>
+            <div class="summary" id="cryptoSummary" style="margin-top:16px;"><strong>Amount to send:</strong> $5.00 USD worth of <span id="cryptoAsset">SOL</span> (send the exact USD value at the time you send). If you want help confirming the exact crypto amount before sending, email <a href="mailto:legoman910@protonmail.com" style="text-decoration:underline;">legoman910@protonmail.com</a>.</div>
           </div>
 
           <div class="payment">
@@ -286,11 +286,20 @@
     const amountSelect = document.getElementById('amount');
     const productSelect = document.getElementById('product');
     const priceSummary = document.getElementById('priceSummary');
+    const cryptoSummary = document.getElementById('cryptoSummary');
+    const cryptoAsset = document.getElementById('cryptoAsset');
+
+    function getPayAmount() {
+      const amount = Number(amountSelect.value || 0);
+      return (amount / 2).toFixed(2);
+    }
 
     function updatePrice() {
       const amount = Number(amountSelect.value || 0);
-      const pay = (amount / 2).toFixed(2);
+      const pay = getPayAmount();
       priceSummary.innerHTML = '<strong>You pay:</strong> $' + pay + ' USD (half of $' + amount + ' card value). Pre-order only.';
+      const asset = (payMethodSelect.value || 'SOL');
+      cryptoSummary.innerHTML = '<strong>Amount to send:</strong> $' + pay + ' USD worth of <span id="cryptoAsset">' + asset + '</span>. Send the exact USD value in ' + asset + ' at the time you send. If you want help confirming the exact crypto amount before sending, email <a href="mailto:legoman910@protonmail.com" style="text-decoration:underline;">legoman910@protonmail.com</a>.';
     }
 
     function setPaymentButtonState(btn) {
@@ -310,6 +319,7 @@
       copyBtn.style.cursor = isPlaceholder ? 'not-allowed' : 'pointer';
       copyBtn.textContent = 'Copy';
       if ([...payMethodSelect.options].some(o => o.value === asset)) payMethodSelect.value = asset;
+      updatePrice();
     }
 
     document.querySelectorAll('.pay').forEach(btn => {
@@ -337,6 +347,7 @@
 
     amountSelect.addEventListener('change', updatePrice);
     productSelect.addEventListener('change', updatePrice);
+    payMethodSelect.addEventListener('change', updatePrice);
     updatePrice();
 
     document.getElementById('orderForm').addEventListener('submit', function (e) {
