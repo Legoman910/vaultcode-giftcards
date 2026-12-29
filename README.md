@@ -31,7 +31,7 @@ How to make changes safely:
 1. Open `index.html` on the `dev` branch.
 2. Update the product cards (names, amounts, "you pay" text).
 3. Update the order form `<select>` options for card and amount.
-4. Update the price rule in the JavaScript (`getPayAmount()` / `updatePrice()` and the mailto body) if the pricing rule changes.
+4. Update the price rule in the JavaScript (`getPayAmount()` / `updatePrice()`) if the pricing rule changes. The form also has hidden fields (`usd_to_pay`, `order_id`, `payment_address`) set by JS before submit.
 5. Update the policy text if the offer changes.
 6. Test on the dev preview, then merge to `main`.
 
