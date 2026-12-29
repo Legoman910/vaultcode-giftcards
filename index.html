@@ -104,7 +104,7 @@
         <div class="panel">
           <h3>Quick order flow</h3>
           <ul>
-            <li>Choose a gift card and amount ($10?$50, USA only).</li>
+            <li>Choose a gift card and amount ($10-$50, USA only).</li>
             <li>Pay the pre-order price (half of the card value).</li>
             <li>Send crypto and submit the form with your transaction hash.</li>
             <li>Receive your code by email after confirmation and delivery.</li>
@@ -122,24 +122,24 @@
         </div>
         <div class="grid">
           <article class="card">
-            <span class="cardnum">DIGITAL CODE ? USA</span>
+            <span class="cardnum">DIGITAL CODE - USA</span>
             <h3>Amazon</h3>
             <p>US Amazon gift card code.</p>
-            <div class="price">$10?$50 card value<br><span class="small">You pay $5?$25 (half price pre-order)</span></div>
+            <div class="price">$10-$50 card value<br><span class="small">You pay $5-$25 (half price pre-order)</span></div>
             <div style="margin-top:16px;"><button class="btn secondary" onclick="selectProduct('Amazon')">Pre-order this</button></div>
           </article>
           <article class="card">
-            <span class="cardnum">DIGITAL CODE ? USA</span>
+            <span class="cardnum">DIGITAL CODE - USA</span>
             <h3>Steam</h3>
             <p>Steam wallet code (USA).</p>
-            <div class="price">$10?$50 card value<br><span class="small">You pay $5?$25 (half price pre-order)</span></div>
+            <div class="price">$10-$50 card value<br><span class="small">You pay $5-$25 (half price pre-order)</span></div>
             <div style="margin-top:16px;"><button class="btn secondary" onclick="selectProduct('Steam')">Pre-order this</button></div>
           </article>
           <article class="card">
-            <span class="cardnum">DIGITAL CODE ? USA</span>
+            <span class="cardnum">DIGITAL CODE - USA</span>
             <h3>Google Play</h3>
             <p>Google Play gift code (USA).</p>
-            <div class="price">$10?$50 card value<br><span class="small">You pay $5?$25 (half price pre-order)</span></div>
+            <div class="price">$10-$50 card value<br><span class="small">You pay $5-$25 (half price pre-order)</span></div>
             <div style="margin-top:16px;"><button class="btn secondary" onclick="selectProduct('Google Play')">Pre-order this</button></div>
           </article>
         </div>
@@ -176,7 +176,7 @@
               <button type="button" class="asset pay" data-asset="BNB" data-network="BNB Smart Chain (BEP-20)" data-address="0x7fd3b65714fd28e5A57795069a1ebE4FaA293d67" aria-pressed="false">BNB</button>
               <button type="button" class="asset pay" data-asset="BASE" data-network="Base network" data-address="0x7fd3b65714fd28e5A57795069a1ebE4FaA293d67" aria-pressed="false">BASE</button>
             </div>
-            <p id="payment-label"><strong>Selected:</strong> SOL ? Solana (SOL only)</p>
+            <p id="payment-label"><strong>Selected:</strong> SOL - Solana (SOL only)</p>
             <div class="walletrow">
               <code class="wallet" id="wallet">7wmV7VEfKhN3DqRZbUJrk188ZEyhGmaFMiaMCFAtv74W</code>
               <button class="copy" id="copy" type="button">Copy</button>
@@ -285,7 +285,7 @@
     <footer>
       <div class="foot">
         <span>&copy; 2026 VaultCode</span>
-        <span class="status">Pre-orders open ? USA only ? Manual delivery</span>
+        <span class="status">Pre-orders open - USA only - Manual delivery</span>
       </div>
     </footer>
   </div>
@@ -322,7 +322,7 @@
       const network = btn.dataset.network;
       const address = btn.dataset.address;
       wallet.textContent = address;
-      paymentLabel.innerHTML = '<strong>Selected:</strong> ' + asset + ' ? ' + network;
+      paymentLabel.innerHTML = '<strong>Selected:</strong> ' + asset + ' - ' + network;
       const isPlaceholder = address.startsWith('REPLACE_WITH');
       warning.textContent = isPlaceholder
         ? 'No ' + asset + ' address configured yet. Add your real ' + asset + ' address before accepting this payment method.'
