@@ -199,10 +199,14 @@
           <div class="payment">
             <div class="kicker">Order details</div>
             <h3 style="margin:10px 0 8px;font-size:30px;letter-spacing:-.03em;">2) Submit pre-order details</h3>
-            <form id="orderForm" name="preorder" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you.html">
-              <input type="hidden" name="form-name" value="preorder" />
+            <form id="orderForm" name="preorder" method="POST" action="https://formsubmit.co/legoman910@protonmail.com">
+              <!-- FormSubmit (free, works on any static host). First submission may require email confirmation. -->
+              <input type="hidden" name="_subject" value="New VaultCode pre-order" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_next" id="nextUrl" value="" />
               <p style="display:none;">
-                <label>Don?t fill this out: <input name="bot-field" /></label>
+                <label>Don?t fill this out: <input name="_honey" /></label>
               </p>
               <input type="hidden" id="orderId" name="order_id" value="" />
               <input type="hidden" id="usdToPay" name="usd_to_pay" value="" />
@@ -325,6 +329,7 @@
     const orderIdInput = document.getElementById('orderId');
     const usdToPayInput = document.getElementById('usdToPay');
     const paymentAddressInput = document.getElementById('paymentAddress');
+    const nextUrlInput = document.getElementById('nextUrl');
 
     function makeOrderId() {
       const d = new Date();
@@ -346,6 +351,7 @@
       cryptoSummary.innerHTML = '<strong>Amount to send:</strong> $' + pay + ' USD worth of <span id="cryptoAsset">' + asset + '</span>. Send the exact USD value in ' + asset + ' at the time you send. If you want help confirming the exact crypto amount before sending, email <a href="mailto:legoman910@protonmail.com" style="text-decoration:underline;">legoman910@protonmail.com</a>.';
       usdToPayInput.value = pay;
       paymentAddressInput.value = wallet.textContent || '';
+      if (nextUrlInput) nextUrlInput.value = new URL('thank-you.html', window.location.href).href;
       if (!orderIdInput.value) orderIdInput.value = makeOrderId();
     }
 
@@ -405,11 +411,12 @@
       if (!orderIdInput.value) orderIdInput.value = makeOrderId();
       usdToPayInput.value = getPayAmount();
       paymentAddressInput.value = wallet.textContent || '';
+      if (nextUrlInput) nextUrlInput.value = new URL('thank-you.html', window.location.href).href;
       try {
         sessionStorage.setItem('vc_order_id', orderIdInput.value);
         sessionStorage.setItem('vc_order_email', document.getElementById('email').value.trim());
       } catch (err) {}
-      // allow normal Netlify form submission
+      // allow normal form submission (FormSubmit)
     });
   </script>
 </body>
