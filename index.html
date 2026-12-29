@@ -199,14 +199,23 @@
           <div class="payment">
             <div class="kicker">Order details</div>
             <h3 style="margin:10px 0 8px;font-size:30px;letter-spacing:-.03em;">2) Submit pre-order details</h3>
-            <form id="orderForm">
+            <form id="orderForm" name="preorder" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you.html">
+              <input type="hidden" name="form-name" value="preorder" />
+              <p style="display:none;">
+                <label>Don?t fill this out: <input name="bot-field" /></label>
+              </p>
+              <input type="hidden" id="orderId" name="order_id" value="" />
+              <input type="hidden" id="usdToPay" name="usd_to_pay" value="" />
+              <input type="hidden" id="paymentAddress" name="payment_address" value="" />
+              <input type="hidden" id="orderStatus" name="order_status" value="New pre-order (pending payment verification)" />
+
               <label for="email">Your email (for delivery)</label>
-              <input id="email" type="email" required placeholder="you@example.com" />
+              <input id="email" name="email" type="email" required placeholder="you@example.com" />
 
               <div class="row">
                 <div>
                   <label for="product">Gift card</label>
-                  <select id="product">
+                  <select id="product" name="product">
                     <option value="Amazon">Amazon (USA)</option>
                     <option value="Steam">Steam (USA)</option>
                     <option value="Google Play">Google Play (USA)</option>
@@ -214,7 +223,7 @@
                 </div>
                 <div>
                   <label for="amount">Card amount (USD)</label>
-                  <select id="amount">
+                  <select id="amount" name="card_amount_usd">
                     <option value="10">$10</option>
                     <option value="15">$15</option>
                     <option value="20">$20</option>
@@ -231,7 +240,7 @@
               <div class="summary" id="priceSummary"><strong>You pay:</strong> $5.00 USD (half of $10 card value). Pre-order only.</div>
 
               <label for="payMethod">Payment method used</label>
-              <select id="payMethod">
+              <select id="payMethod" name="payment_method">
                 <option value="SOL">SOL</option>
                 <option value="BTC">BTC</option>
                 <option value="ETH">ETH</option>
@@ -240,13 +249,13 @@
               </select>
 
               <label for="tx">Transaction hash (TX)</label>
-              <input id="tx" type="text" required placeholder="Paste your transaction hash" />
+              <input id="tx" name="transaction_hash" type="text" required placeholder="Paste your transaction hash" />
 
               <label for="notes">Notes (optional)</label>
-              <textarea id="notes" placeholder="Anything we should know"></textarea>
+              <textarea id="notes" name="notes" placeholder="Anything we should know"></textarea>
 
-              <button class="btn primary" type="submit" style="margin-top:14px;width:100%;">Create pre-order email</button>
-              <p style="margin:12px 0 0;color:var(--muted);font-size:13px;">This opens your email app with the pre-order details pre-filled (no custom requests).</p>
+              <button class="btn primary" type="submit" style="margin-top:14px;width:100%;">Submit pre-order</button>
+              <p style="margin:12px 0 0;color:var(--muted);font-size:13px;">You?ll get a confirmation screen with your order ID after submitting. We?ll verify payment and email you when your pre-order is ready.</p>
             </form>
           </div>
         </div>
@@ -313,6 +322,17 @@
     const cryptoSummary = document.getElementById('cryptoSummary');
     const cryptoAsset = document.getElementById('cryptoAsset');
 
+    const orderIdInput = document.getElementById('orderId');
+    const usdToPayInput = document.getElementById('usdToPay');
+    const paymentAddressInput = document.getElementById('paymentAddress');
+
+    function makeOrderId() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2,'0');
+      const rand = Math.random().toString(36).slice(2,7).toUpperCase();
+      return 'VC-' + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + '-' + rand;
+    }
+
     function getPayAmount() {
       const amount = Number(amountSelect.value || 0);
       return (amount / 2).toFixed(2);
@@ -321,9 +341,12 @@
     function updatePrice() {
       const amount = Number(amountSelect.value || 0);
       const pay = getPayAmount();
-      priceSummary.innerHTML = '<strong>You pay:</strong> $' + pay + ' USD (half of $' + amount + ' card value). Pre-order only.';
+      priceSummary.innerHTML = '<strong>You pay:</strong> $' + pay + ' USD (half of $' + amount + ' card value). Pre-order only.<br><strong>Order ID:</strong> ' + orderIdInput.value;
       const asset = (payMethodSelect.value || 'SOL');
       cryptoSummary.innerHTML = '<strong>Amount to send:</strong> $' + pay + ' USD worth of <span id="cryptoAsset">' + asset + '</span>. Send the exact USD value in ' + asset + ' at the time you send. If you want help confirming the exact crypto amount before sending, email <a href="mailto:legoman910@protonmail.com" style="text-decoration:underline;">legoman910@protonmail.com</a>.';
+      usdToPayInput.value = pay;
+      paymentAddressInput.value = wallet.textContent || '';
+      if (!orderIdInput.value) orderIdInput.value = makeOrderId();
     }
 
     function setPaymentButtonState(btn) {
@@ -379,28 +402,14 @@
     updatePrice();
 
     document.getElementById('orderForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const email = document.getElementById('email').value.trim();
-      const product = productSelect.value;
-      const amount = Number(amountSelect.value);
-      const payAmount = (amount / 2).toFixed(2);
-      const payMethod = document.getElementById('payMethod').value;
-      const tx = document.getElementById('tx').value.trim();
-      const notes = document.getElementById('notes').value.trim();
-      const subject = encodeURIComponent('Pre-Order: ' + product + ' $' + amount + ' (' + payMethod + ')');
-      const body = encodeURIComponent(
-        'New gift card pre-order\n\n' +
-        'Customer email: ' + email + '\n' +
-        'Product: ' + product + ' (USA)\n' +
-        'Card amount: $' + amount + ' USD\n' +
-        'Pre-order price to pay: $' + payAmount + ' USD (half of card value)\n' +
-        'Payment method: ' + payMethod + '\n' +
-        'Transaction hash: ' + tx + '\n' +
-        'Payment address shown: ' + wallet.textContent + '\n' +
-        'Notes: ' + (notes || '(none)') + '\n' +
-        'Status: Pre-order (not in stock yet, deliver when ready)\n'
-      );
-      window.location.href = 'mailto:legoman910@protonmail.com?subject=' + subject + '&body=' + body;
+      if (!orderIdInput.value) orderIdInput.value = makeOrderId();
+      usdToPayInput.value = getPayAmount();
+      paymentAddressInput.value = wallet.textContent || '';
+      try {
+        sessionStorage.setItem('vc_order_id', orderIdInput.value);
+        sessionStorage.setItem('vc_order_email', document.getElementById('email').value.trim());
+      } catch (err) {}
+      // allow normal Netlify form submission
     });
   </script>
 </body>
