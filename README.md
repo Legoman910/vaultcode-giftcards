@@ -52,8 +52,8 @@ Current addresses (confirm/verify before use):
 - BASE (Base network): `0x7fd3b65714fd28e5A57795069a1ebE4FaA293d67`
 
 ## How to handle orders (current manual process)
-Current order flow is mailto (opens customer's email app). Until a real order system is built:
-1. Customer sends crypto, then submits the pre-order email.
+Current order flow is an HTML form posting to FormSubmit (`https://formsubmit.co/legoman910@protonmail.com`). FormSubmit was unreachable (NXDOMAIN) as of 2027-01-01; if it remains down, switch to Web3Forms or Netlify Forms before accepting submissions.
+1. Customer sends crypto, then submits the order email.
 2. Check the email for: customer email, product, card amount, USD amount to pay, payment method, TX hash, notes.
 3. Verify the payment (correct network, correct address, correct amount, TX confirmed).
 4. If payment is good and order can be fulfilled: deliver the code by email and keep a record.
@@ -61,7 +61,7 @@ Current order flow is mailto (opens customer's email app). Until a real order sy
 6. Keep records: date, customer email, product, amount, crypto/payment method, TX hash, status (paid/delivered/refunded).
 
 ## Refund / replacement rule (current)
-- If we can't fulfill a pre-order, or there is a valid issue with the code: replacement or refund after order + transaction verification.
+- If we can't fulfill an order, or there is a valid issue with the code: replacement or refund after order + transaction verification.
 - Ask customer for order email and transaction hash.
 
 ## Other local copies (NOT source of truth)

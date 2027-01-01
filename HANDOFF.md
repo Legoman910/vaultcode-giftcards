@@ -8,7 +8,7 @@
 
 ## What’s done
 - Locked canonical site copy and connected GitHub↔Netlify. Safe workflow: `dev` → preview → `main`.
-- Store/catalog: Amazon/Steam/Google Play (USA), $10–$50, price = half value, pre-orders open, no custom requests.
+- Store/catalog: Amazon/Steam/Google Play (USA), $10–$50, price = half value, orders open, no custom requests.
 - Payment addresses confirmed (no change needed):
   - SOL: `7wmV7VEfKhN3DqRZbUJrk188ZEyhGmaFMiaMCFAtv74W`
   - BTC: `bc1qrfnpzdq04sgr9k96hgkflag3xgynur493826fh`
@@ -21,16 +21,16 @@
 
 ## Current live/deploy status
 - **Netlify production:** not updated with latest form due to paused credits.
-- **GitHub Pages:** workflow added (`.github/workflows/pages.yml`, deploys on `main`). Confirm it’s enabled/live (expected URL: `https://legoman910.github.io/vaultcode-giftcards/`).
+- **GitHub Pages:** enabled and live; verified `https://legoman910.github.io/vaultcode-giftcards/` on 2027-01-01.
 
 ## Manual steps needed (blocked on you)
-1. **GitHub Pages:** GitHub repo → Settings → Pages → Source = **GitHub Actions** (if not already enabled). Confirm site loads.
-2. **FormSubmit (one-time):** first form submission sends a confirmation email to `legoman910@protonmail.com` — click to confirm. After that, orders email to you.
+1. **GitHub Pages:** enabled/live (verified 2027-01-01).
+2. **FormSubmit:** currently unreachable (NXDOMAIN). Choose a replacement backend (Web3Forms/Netlify Forms) or wait for recovery before accepting submissions.
 3. If staying on Netlify instead: wait for credits reset/upgrade, then deploy `main`.
 4. Optional: replace FormSubmit with Web3Forms (needs a Web3Forms access key) for a nicer dashboard.
 
 ## Next recommended work
-- Confirm GitHub Pages live + do a real test order submission (then delete test).
+- GitHub Pages live; form backend still unreachable (FormSubmit NXDOMAIN); do a real test order submission only after a working backend.
 - Add/verify order handling process (payment verification, delivery, refund/replacement tracking).
 - Add basic abuse protection beyond honeypot, domain/HTTPS, 2FA on accounts, monitoring.
 - Real end-to-end small crypto test before taking normal orders.
