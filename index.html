@@ -193,7 +193,7 @@
               <button class="copy" id="copy" type="button">Copy</button>
             </div>
             <div class="warning" id="network-warning">Network: Solana (SOL only). Double-check the address and network before sending. Crypto payments are hard to reverse. Manual verification and manual delivery.</div>
-            <div class="summary" id="cryptoSummary" style="margin-top:16px;"><strong>Amount to send:</strong> $5.00 USD worth of <span id="cryptoAsset">SOL</span> (send the exact USD value at the time you send). If you want help confirming the exact crypto amount before sending, email <a href="mailto:legoman910@protonmail.com" style="text-decoration:underline;">legoman910@protonmail.com</a>.</div>
+            <div class="summary" id="cryptoSummary" style="margin-top:16px;"><strong>Amount to send:</strong> $5.00 USD worth of <span>SOL</span> (send the exact USD value at the time you send). If you want help confirming the exact crypto amount before sending, email <a href="mailto:legoman910@protonmail.com" style="text-decoration:underline;">legoman910@protonmail.com</a>.</div>
           </div>
 
           <div class="payment">
@@ -206,7 +206,7 @@
               <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_next" id="nextUrl" value="" />
               <p style="display:none;">
-                <label>Don?t fill this out: <input name="_honey" /></label>
+                <label>Don't fill this out: <input type="text" name="_honey" /></label>
               </p>
               <input type="hidden" id="orderId" name="order_id" value="" />
               <input type="hidden" id="usdToPay" name="usd_to_pay" value="" />
@@ -259,7 +259,7 @@
               <textarea id="notes" name="notes" placeholder="Anything we should know"></textarea>
 
               <button class="btn primary" type="submit" style="margin-top:14px;width:100%;">Submit pre-order</button>
-              <p style="margin:12px 0 0;color:var(--muted);font-size:13px;">You?ll get a confirmation screen with your order ID after submitting. We?ll verify payment and email you when your pre-order is ready.</p>
+              <p style="margin:12px 0 0;color:var(--muted);font-size:13px;">You'll get a confirmation screen with your order ID after submitting. We'll verify payment and email you when your pre-order is ready.</p>
             </form>
           </div>
         </div>
@@ -324,7 +324,6 @@
     const productSelect = document.getElementById('product');
     const priceSummary = document.getElementById('priceSummary');
     const cryptoSummary = document.getElementById('cryptoSummary');
-    const cryptoAsset = document.getElementById('cryptoAsset');
 
     const orderIdInput = document.getElementById('orderId');
     const usdToPayInput = document.getElementById('usdToPay');
@@ -344,15 +343,15 @@
     }
 
     function updatePrice() {
+      if (!orderIdInput.value) orderIdInput.value = makeOrderId();
       const amount = Number(amountSelect.value || 0);
       const pay = getPayAmount();
       priceSummary.innerHTML = '<strong>You pay:</strong> $' + pay + ' USD (half of $' + amount + ' card value). Pre-order only.<br><strong>Order ID:</strong> ' + orderIdInput.value;
       const asset = (payMethodSelect.value || 'SOL');
-      cryptoSummary.innerHTML = '<strong>Amount to send:</strong> $' + pay + ' USD worth of <span id="cryptoAsset">' + asset + '</span>. Send the exact USD value in ' + asset + ' at the time you send. If you want help confirming the exact crypto amount before sending, email <a href="mailto:legoman910@protonmail.com" style="text-decoration:underline;">legoman910@protonmail.com</a>.';
+      cryptoSummary.innerHTML = '<strong>Amount to send:</strong> $' + pay + ' USD worth of <span>' + asset + '</span>. Send the exact USD value in ' + asset + ' at the time you send. If you want help confirming the exact crypto amount before sending, email <a href="mailto:legoman910@protonmail.com" style="text-decoration:underline;">legoman910@protonmail.com</a>.';
       usdToPayInput.value = pay;
       paymentAddressInput.value = wallet.textContent || '';
       if (nextUrlInput) nextUrlInput.value = new URL('thank-you.html', window.location.href).href;
-      if (!orderIdInput.value) orderIdInput.value = makeOrderId();
     }
 
     function setPaymentButtonState(btn) {
