@@ -205,6 +205,7 @@
               <input type="hidden" name="_template" value="table" />
               <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_next" id="nextUrl" value="" />
+              <input type="hidden" name="redirect" id="redirectUrl" value="" />
               <!-- Web3Forms access key (public alias for email; obtain from https://web3forms.com/) -->
               <input type="hidden" name="access_key" value="f09e0674-551d-4ef7-953e-f285fc79ba34" />
               <p style="display:none;">
@@ -331,6 +332,7 @@
     const usdToPayInput = document.getElementById('usdToPay');
     const paymentAddressInput = document.getElementById('paymentAddress');
     const nextUrlInput = document.getElementById('nextUrl');
+    const redirectUrlInput = document.getElementById('redirectUrl');
 
     function makeOrderId() {
       const d = new Date();
@@ -354,6 +356,7 @@
       usdToPayInput.value = pay;
       paymentAddressInput.value = wallet.textContent || '';
       if (nextUrlInput) nextUrlInput.value = new URL('thank-you.html', window.location.href).href;
+      if (redirectUrlInput) redirectUrlInput.value = new URL('thank-you.html', window.location.href).href;
     }
 
     function setPaymentButtonState(btn) {
@@ -417,7 +420,7 @@
         sessionStorage.setItem('vc_order_id', orderIdInput.value);
         sessionStorage.setItem('vc_order_email', document.getElementById('email').value.trim());
       } catch (err) {}
-      // allow normal form submission (FormSubmit)
+      // allow normal form submission (Web3Forms)
     });
   </script>
 
