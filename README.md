@@ -1,31 +1,31 @@
 # VaultCode Gift Cards - Source of Truth
 
-This folder is the **real working copy** (source of truth) for the VaultCode gift-card site deployed on Netlify.
+This folder is the **real working copy** (source of truth) for the VaultCode gift-card site deployed on GitHub Pages.
 
-## Live site / Netlify
-- **Netlify project:** `vaultcode-giftcards` (Legoman910's team, project ID `368d7c6e-9d52-4982-9d86-506c964bbede`)
-- **Live URL:** https://vaultcode-giftcards.netlify.app/ (currently set to **Private** in Netlify until ready)
-- **Netlify overview:** https://app.netlify.com/projects/vaultcode-giftcards/overview
+## Live site / deploy
+- **Live URL:** https://legoman910.github.io/vaultcode-giftcards/
 - **GitHub repo:** https://github.com/Legoman910/vaultcode-giftcards
-- **Deploy mode:** Git-backed deploy from GitHub (`main` publishes to production). Manual "Dropped files" is no longer the live method.
+- **Deploy mode:** GitHub Pages from `main`; HTTPS enforced. Manual "Dropped files" is not used.
+- **Netlify project:** `vaultcode-giftcards` exists but production is paused/private and is not the live site.
+- **Web3Forms dashboard:** form `VaultCode Orders`, account `maxwellfsmith1996@gmail.com`; notifications currently go to that Gmail address. `legoman910@protonmail.com` is linked but unverified.
 
 ## Canonical source file
 - `index.html` - the site page.
 
-Provenance check (SHA256): `0FDBCD8C93CC2A7161BD59675B5B49A6CB381B088420E562FC98AB4A66E809EC`
-- Matches `C:\Users\Max Smith\Downloads\VaultCode.html` (original download copy).
+Provenance check (SHA256): `E1EC3A93F1D34441EE0E6915B2DC9CDB490B08AA4D1A1DD19A6F98CD24A536F0`
+- Current `index.html`; matches the deployed GitHub Pages build at `db7b5a7`.
 
 ## Safe test version (workflow)
-- **Production branch:** `main` (what goes live on the real site)
+- **Production branch:** `main` (what goes live on GitHub Pages)
 - **Test branch:** `dev` (safe place to make/check changes before going live)
-- **Test/preview URL:** `https://dev--vaultcode-giftcards.netlify.app/` (Netlify branch preview for `dev`)
+- There is no Netlify branch preview for this workflow. Test on `dev` locally or with a temporary preview, then merge to `main` and push.
 
 How to make changes safely:
 1. Work on the `dev` branch in this folder.
 2. Commit and push `dev` to GitHub.
-3. Check the preview at `https://dev--vaultcode-giftcards.netlify.app/`.
+3. Test locally or in a temporary preview.
 4. Only when it looks right, merge `dev` into `main` and push `main`.
-5. Netlify deploys `main` to the live site.
+5. GitHub Pages rebuilds and publishes `main` to the live site.
 
 ## How to update prices / products
 1. Open `index.html` on the `dev` branch.
@@ -52,13 +52,14 @@ Current addresses (confirm/verify before use):
 - BASE (Base network): `0x7fd3b65714fd28e5A57795069a1ebE4FaA293d67`
 
 ## How to handle orders (current manual process)
-Current order flow is an HTML form posting to FormSubmit (`https://formsubmit.co/legoman910@protonmail.com`). FormSubmit was unreachable (NXDOMAIN) as of 2027-01-01; if it remains down, switch to Web3Forms or Netlify Forms before accepting submissions.
-1. Customer sends crypto, then submits the order email.
-2. Check the email for: customer email, product, card amount, USD amount to pay, payment method, TX hash, notes.
-3. Verify the payment (correct network, correct address, correct amount, TX confirmed).
-4. If payment is good and order can be fulfilled: deliver the code by email and keep a record.
-5. If there is a problem (wrong amount/network, unavailable, can't fulfill): contact the customer by email and resolve (replace or refund per policy).
-6. Keep records: date, customer email, product, amount, crypto/payment method, TX hash, status (paid/delivered/refunded).
+Current order flow is an HTML form posting to **Web3Forms** (`https://api.web3forms.com/submit`), with a public access key configured in `index.html` and a redirect to `thank-you.html`. Web3Forms was used for the cutover on 2027-01-01; FormSubmit and Netlify Forms are no longer live. Note: server-side Web3Forms API requests return HTTP 403 (Pro-only), so submissions must go through the browser form or the dashboard test button.
+
+1. Check the Web3Forms dashboard submission for: customer email, product, card amount, USD amount to pay, payment method, TX hash, notes, and order ID.
+2. Verify the payment (correct network, correct address, correct amount, TX confirmed).
+3. If payment is good and order can be fulfilled: deliver the code by email and keep a record.
+4. If there is a problem (wrong amount/network, unavailable, can't fulfill): contact the customer by email and resolve (replace or refund per policy).
+5. Keep records: date, customer email, product, amount, crypto/payment method, TX hash, status (paid/delivered/refunded).
+6. Review the dashboard regularly and remove/ignore test submissions.
 
 ## Refund / replacement rule (current)
 - If we can't fulfill an order, or there is a valid issue with the code: replacement or refund after order + transaction verification.
